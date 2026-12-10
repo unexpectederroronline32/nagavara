@@ -386,7 +386,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 let currentData = [];
-const storeID = "91KDIPL731-01"; // Store Code
+const storeID = "91KDIPL1286-01"; // Store Code
 
 // Excel date/time converters
 function convertExcelDate(serial) {
@@ -410,9 +410,9 @@ function generateSurveyLink(row) {
 
     if (/^\d+$/.test(receiptNo) && salesType === 'TAKEAWAY') { surveyModel = '6.0'; orderID = receiptNo; numericOT = '2'; }
     else if (/^\d+$/.test(receiptNo) && salesType === 'DINE-IN') { surveyModel = '6.0'; orderID = receiptNo; numericOT = '1'; }
-    else if (receiptNo.startsWith('K458') && salesType === 'TAKEAWAY') { surveyModel = '4.0'; orderID = receiptNo.slice(-4); numericOT = '2'; }
-    else if (receiptNo.startsWith('K458') && salesType === 'DINE-IN') { surveyModel = '4.0'; orderID = receiptNo.slice(-4); numericOT = '1'; }
-    else if (receiptNo.startsWith('K458') && salesType === 'DELIVERY') { surveyModel = '3.0'; orderID = receiptNo; numericOT = '3'; }
+    else if (receiptNo.startsWith('Y068') && salesType === 'TAKEAWAY') { surveyModel = '4.0'; orderID = receiptNo.slice(-4); numericOT = '2'; }
+    else if (receiptNo.startsWith('Y068') && salesType === 'DINE-IN') { surveyModel = '4.0'; orderID = receiptNo.slice(-4); numericOT = '1'; }
+    else if (receiptNo.startsWith('Y068') && salesType === 'DELIVERY') { surveyModel = '3.0'; orderID = receiptNo; numericOT = '3'; }
     else { return null; }
 
     const date = convertExcelDate(row['Date']);
@@ -551,7 +551,7 @@ function processFile() {
         try {
             const workbook = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
             const sheetData = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]]);
-            const filteredData = sheetData.filter(row => !(row['POS Receipt No.']||'').match(/K458SWG|K458ZMT|K458MAGIC/));
+            const filteredData = sheetData.filter(row => !(row['POS Receipt No.']||'').match(/Y068SWG|Y068ZMT|Y068MAGIC/));
 
             currentData = [];
             const tbody = document.querySelector('#linkTable tbody');
